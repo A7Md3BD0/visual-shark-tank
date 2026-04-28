@@ -2,7 +2,6 @@ import streamlit as st
 
 import pandas as pd
 
-# 🔒 حماية
 
 if not st.session_state.get('logged_in'):
 
@@ -12,13 +11,11 @@ st.title("⭐ Interested Ideas")
 
 st.success(f"Hello {st.session_state.get('name')} 👋")
 
-# 🧠 لو مفيش requests
 
 if 'requests' not in st.session_state:
 
     st.session_state['requests'] = []
 
-# 🔍 فلترة على المستخدم الحالي
 
 my_requests = [
 
@@ -28,7 +25,6 @@ my_requests = [
 
 ]
 
-# 💡 عرض الأفكار بنفس شكل cards
 
 if len(my_requests) > 0:
 
@@ -42,7 +38,6 @@ if len(my_requests) > 0:
 
             st.write(f"👤 Founder: {idea['owner']}")
 
-            # زرار حذف (زي remove من cart)
 
             if st.button(f"❌ Remove {i}"):
 
@@ -56,7 +51,6 @@ else:
 
     st.info("You have no interested ideas yet 😢")
 
-# 📊 Summary زي المنيو
 
 st.divider()
 
