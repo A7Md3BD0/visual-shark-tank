@@ -1,7 +1,6 @@
 import streamlit as st
 import google.generativeai as genai
 
-# إعداد الـ API من ملف الأسرار
 try:
     api_key = st.secrets["GEMINI_API_KEY"]
     genai.configure(api_key=api_key)
@@ -11,12 +10,9 @@ except Exception as e:
 st.title("🤖 Talk With AI")
 st.caption("Your Startup Hub Personal Assistant")
 
-# وظيفة لإحضار أول موديل متاح وشغال فعلياً
 def get_working_model():
     try:
-        # بنجيب كل الموديلات اللي بتدعم توليد النصوص
         available = [m.name for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
-        # بنفضل استخدام flash لأنه الأسرع والأكثر استقراراً في النسخة المجانية
         for name in available:
             if 'flash' in name:
                 return name
@@ -38,7 +34,6 @@ if prompt := st.chat_input("Ask me anything..."):
 
     with st.chat_message("assistant"):
         try:
-            # بنختار الموديل ونولد الرد
             model_name = get_working_model()
             model = genai.GenerativeModel(model_name)
             response = model.generate_content(prompt)
