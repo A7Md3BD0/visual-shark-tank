@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 
-# 🔒 حماية
 if not st.session_state.get('logged_in'):
     st.switch_page("signin.py")
 
@@ -9,11 +8,9 @@ st.title("💰 Browse Startup Ideas")
 
 st.success(f"Welcome {st.session_state.get('name')} 👋")
 
-# 🧠 تجهيز requests
 if 'requests' not in st.session_state:
     st.session_state['requests'] = []
 
-# 💡 Data (تقدر بعد كده تجيبها من add_idea)
 ideas = [
     {
         "title": "AI Fitness App",
@@ -38,7 +35,6 @@ ideas = [
     }
 ]
 
-# 🧱 عرض زي المنيو (3 أعمدة)
 col1, col2, col3 = st.columns(3)
 
 for i, idea in enumerate(ideas):
@@ -61,7 +57,6 @@ for i, idea in enumerate(ideas):
 
         st.divider()
 
-# 📩 Summary (زي Order Summary)
 st.subheader("📩 My Requests")
 
 my_requests = [
